@@ -5,4 +5,4 @@
 * [소고기 프로젝트 소개](Overview)
 * [버전 업데이트 정보](Release-Information)
 * [프로그램 설치 방법](Install-Guide)
-* [로직 작성 가이드](Logic-Scripting-Guide)
+* [매매 로직 작성 가이드](Logic-Scripting-Guide)
