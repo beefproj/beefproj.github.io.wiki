@@ -1,5 +1,10 @@
 # 프로그램 설치 방법
 
+## 도커 설치
+```
+$ sudo apt install docker.io
+$ sudo usermod -aG docker $USER
+```
 
 ## 텔레그램 연동
 1. BotFather 와 봇 만들기 시작: /newbot
