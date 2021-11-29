@@ -4,6 +4,11 @@
 ```
 $ sudo apt install docker.io
 $ sudo usermod -aG docker $USER
+
+# docker-compose 설치
+$ sudo apt install python3-pip
+$ pip3 install docker-compose
+
 ```
 
 ## 텔레그램 연동
