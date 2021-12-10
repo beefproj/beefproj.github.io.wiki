@@ -5,11 +5,73 @@
 $ sudo apt install docker.io
 $ sudo usermod -aG docker $USER
 
-# docker-compose 설치
+( docker-compose 설치 )
 $ sudo apt install python3-pip
 $ pip3 install docker-compose
+```
+
+## docker-compose.yml 파일 준비
+
+Raspberry Pi 4 (2GB) 이상이면 MySQL 과 MongoDB 를 같이 설치해도 괜찮습니다.
+
+이 [docker-compose.yml](https://github.com/beefproj/beefproj.github.io/raw/main/sample/docker-compose.yml) 파일을 다운로드 한 후에 
+그 디렉토리에서 (필요시 비밀번호 등 내용 수정)
+```
+$ docker-compose up -d
+```
+를 실행시키면 소프트웨어 설치는 끝입니다.
+
+### 1GB Raspberry Pi 2 또는 3 의 경우
+
+MongoDB 까지 설치하기엔 버거우므로 무료 MongoDB Atlas를 쓰기로 하고,
+
+이 [docker-compose_1gb.yml](https://github.com/beefproj/beefproj.github.io/raw/main/sample/docker-compose_1gb.yml) 파일을 다운로드 한 후, MONGO_DSN을 수정하고 docker-compose.yml 로 rename 후 위와 같이 docker-compose up -d 를 실행시킵니다.
+
+
+***
+
+
+## 슬랙 연동
+1. 슬랙 무료 서비스에 가입 후 좌측 상단의 제목을 클릭하여 Manage apps 메뉴를 선택합니다.
+
+![Slack1](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook1.png?raw=true)
+
+2. 다음 화면에서 Build 링크를 클릭합니다.
+
+![Slack2](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook2.png?raw=true)
+
+3. Create an App 버튼을 클릭합니다.
+
+![Slack3](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook3.png?raw=true)
+
+4. From scratch 를 선택합니다.
+
+![Slack4](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook4.png?raw=true)
+
+5. App Name 을 입력하고 workspace 를 선택합니다.
+
+![Slack5](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook5.png?raw=true)
 
 ```
+App Name 에 띄워쓰기가 적용된 한글 이름은 잘 안된적이 있습니다. 그럴 경우 Back 해서 영어로 다시 입력하세요.
+여러 슬랙에 로그인되어 있다면 workspace가 여러개 나올 수 있습니다. 만들때 입력한 이름을 잘 확인하세요.
+```
+
+6. Incoming Webhooks 를 선택합니다.
+
+![Slack6](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook6.png?raw=true)
+
+7. 우측 상단 토글 버튼을 클릭해서 ON 으로 만들면 아래 버튼이 나옵니다. Add New Webhook to Workspace 버튼을 누릅니다.
+ 
+![Slack7](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook7.png?raw=true)
+
+8. 메세지가 전달될 채널을 선택합니다.
+
+![Slack8](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook8.png?raw=true)
+
+9. 다 끝났습니다. Copy 버튼을 누른 후 소고기프로젝트 서버 정보 화면에서 Hook URL 을 입력하세요.
+
+![Slack9](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook9.png?raw=true)
 
 ## 텔레그램 연동
 1. BotFather 와 봇 만들기 시작: /newbot
