@@ -74,9 +74,27 @@ App Name 에 띄워쓰기가 적용된 한글 이름은 잘 안된적이 있습�
 ![Slack9](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook9.png?raw=true)
 
 ## 텔레그램 연동
-1. BotFather 와 봇 만들기 시작: /newbot
-2. 봇 name 등록
-3. 봇 username 등록 (반드시 bot으로 끝나야 함)
-4. 서버 정보 화면에서 HTTP API 키 등록
-5. 좀전에 등록한 bot에 대화 시작
-6. /register <프록시앱 로그인 아이디>
+1. 핸드폰에 텔레그램을 설치하고 대화 상대 찾기 버튼을 누릅니다.
+
+![Telegram1](https://github.com/beefproj/beefproj.github.io/blob/main/img/telegram_bot1.webp?raw=true)
+
+2. BotFather 를 검색합니다.
+
+![Telegram2](https://github.com/beefproj/beefproj.github.io/blob/main/img/telegram_bot2.webp?raw=true)
+
+3. BotFather 와 채팅을 시작합니다.
+
+![Telegram3](https://github.com/beefproj/beefproj.github.io/blob/main/img/telegram_bot3.webp?raw=true)
+```
+* /newbot 을 입력하여 봇 만들기를 시작합니다.
+* 봇 name 을 입력합니다.
+* 봇 username 을 입력합니다 (반드시 bot으로 끝나야 합니다.)
+* 봇이 생성되고 BotFather가 HTTP API 키를 알려줍니다. 서버 정보 화면에서 HTTP API 키 등록합니다.
+```
+4. 좀전에 등록한 bot을 찾아 대화를 시작합니다. 서버 셋업중 입력한 프록시앱 로그인 아이디를 입력합니다.
+
+![Telegram4](https://github.com/beefproj/beefproj.github.io/blob/main/img/telegram_bot4.webp?raw=true)
+```
+/register <프록시앱 로그인 아이디>
+```
+5. 소고기 서버가 등록 완료 메세지를 보낼 것입니다.
