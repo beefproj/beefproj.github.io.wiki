@@ -21,9 +21,9 @@ $ docker-compose up -d
 ```
 를 실행시키면 소프트웨어 설치는 끝입니다.
 
-### 1GB Raspberry Pi 2 또는 3 의 경우
+### Raspberry Pi 2 또는 3 의 경우
 
-MongoDB 까지 설치하기엔 버거우므로 무료 MongoDB Atlas를 쓰기로 하고,
+램이 1GB 라서 MongoDB 까지 설치하기엔 버거우므로 무료 MongoDB Atlas를 쓰기로 하고,
 
 이 [docker-compose_1gb.yml](https://github.com/beefproj/beefproj.github.io/raw/main/sample/docker-compose_1gb.yml) 파일을 다운로드 한 후, DSN_MONGO를 수정하고 docker-compose.yml 로 rename 후 위와 같이 docker-compose up -d 를 실행시킵니다.
 
