@@ -8,6 +8,9 @@ $ sudo usermod -aG docker $USER
 ( docker-compose 설치 )
 $ sudo apt install python3-pip
 $ pip3 install docker-compose
+
+( Raspbian 에서 Collecting docker[ssh]>=5 (from docker-compose) 관련 에러 날 경우 )
+$ pip3 install "docker-compose<1.28"
 ```
 
 ## docker-compose.yml 파일 준비
@@ -18,14 +21,24 @@ Raspberry Pi 4 (2GB) 이상이면 MySQL 과 MongoDB 를 같이 설치해도 괜�
 그 디렉토리에서 (필요시 비밀번호 등 내용 수정)
 ```
 $ docker-compose up -d
+
+( docker-compose 실행파일에 PATH가 안걸려 있을 경우 )
+$ ~/.local/bin/docker-compose up -d
 ```
-를 실행시키면 소프트웨어 설치는 끝입니다.
+를 실행시켜서 에러가 없으면 라즈베리파이 셋팅은 끝입니다.
 
 ### Raspberry Pi 2 또는 3 의 경우
 
-램이 1GB 라서 MongoDB 까지 설치하기엔 버거우므로 무료 MongoDB Atlas를 쓰기로 하고,
+램이 1GB 라서 MongoDB 까지 설치하기엔 버거우므로 무료 MongoDB Atlas를 쓰기로 하고, (Atlas가 처음이신 분은 아래 참고)
 
-이 [docker-compose_1gb.yml](https://github.com/beefproj/beefproj.github.io/raw/main/sample/docker-compose_1gb.yml) 파일을 다운로드 한 후, DSN_MONGO를 수정하고 docker-compose.yml 로 rename 후 위와 같이 docker-compose up -d 를 실행시킵니다.
+이 [docker-compose_1gb.yml](https://github.com/beefproj/beefproj.github.io/raw/main/sample/docker-compose_1gb.yml) 파일을 다운로드 한 후, DSN_MONGO를 수정합니다. 형식은 다음과 같습니다:
+
+```
+mongodb+srv://<몽고DB유저명>:<몽고DB암호>@cluster0.av11u.mongodb.net/myFirstDatabase?retryWrites=true&w=majority<b>xx</b>
+```
+_(Atlas 화면에서 Connect 눌러서 나오는 여러 접속스트링 중 "mongodb+srv" 로 된 것을 복사해 ID/PW 만 고치면 됩니다. DB이름은 크게 중요하지 않습니다.)_
+
+DSN_MONGO 부분을 수정/저장 후 docker-compose.yml 로 rename 하고, 위와 같이 docker-compose up -d 를 실행시킵니다.
 
 
 ***
