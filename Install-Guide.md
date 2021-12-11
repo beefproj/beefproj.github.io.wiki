@@ -34,7 +34,7 @@ $ ~/.local/bin/docker-compose up -d
 이 [docker-compose_1gb.yml](https://github.com/beefproj/beefproj.github.io/raw/main/sample/docker-compose_1gb.yml) 파일을 다운로드 한 후, DSN_MONGO를 수정합니다. 형식은 다음과 같습니다:
 
 ```
-mongodb+srv://<몽고DB유저명>:<몽고DB암호>@cluster0.av11u.mongodb.net/myFirstDatabase?retryWrites=true&w=majority<b>xx</b>
+mongodb+srv://<몽고DB유저명>:<몽고DB암호>@cluster0.av11u.mongodb.net/myFirstDatabase?retryWrites=true&w=majority
 ```
 _(Atlas 화면에서 Connect 눌러서 나오는 여러 접속스트링 중 "mongodb+srv" 로 된 것을 복사해 ID/PW 만 고치면 됩니다. DB이름은 크게 중요하지 않습니다.)_
 
@@ -43,6 +43,49 @@ DSN_MONGO 부분을 수정/저장 후 docker-compose.yml 로 rename 하고, 위�
 
 ***
 
+## MongoDB Atlas 셋업
+
+1. https://www.mongodb.com/try 에서 회원 가입을 하고 Atlas 페이지로 가서 Build a Database 버튼을 클릭합니다. 
+
+![Mongo1](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas1.webp?raw=true)
+
+2. FREE 서비스를 선택합니다.
+
+![Mongo2](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas2.webp?raw=true)
+
+3. 구글클라우드 및 서울을 선택하고 Create Cluster 버튼을 클릭합니다. (현재는 GCP만 서울 리전이 지원됩니다.)
+
+![Mongo3](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas3.webp?raw=true)
+
+4. 데이터베이스 사용자 ID/PW 를 입력하고 생성합니다. (사이트 가입할때 사용된 ID/PW 와 다른 것입니다.)
+
+![Mongo4](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas4.webp?raw=true)
+
+5. 아까 초기 Atlas 화면으로 오면 Connect 버튼이 생겼습니다. 클릭합니다.
+
+![Mongo5](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas5.webp?raw=true)
+
+6. 접근 IP주소를 설정합니다. 고정IP를 쓰는 분이 아니라면 세번째 Allow Access from Anywhere 를 선택합니다.
+
+![Mongo6](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas6.webp?raw=true)
+
+7. IP 주소 범위를 지정할 수 있는데, 잘 모르면 그냥 놔두고 Add IP Address 버튼을 클릭합니다.
+
+![Mongo7](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas7.webp?raw=true)
+
+8. Choose a connection method 버튼을 누릅니다. (위 IP 대역 설정을 마친 후엔 5번 단계후 바로 9번 화면으로 가게 됩니다.)
+
+![Mongo8](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas8.webp?raw=true)
+
+9. 가운데 Connect your application 을 선택합니다.
+
+![Mongo9](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas9.webp?raw=true)
+
+10. driver와 version 무엇을 고르던 상관은 없고 "mongodb+srv" 로 시작하는 것이면 됩니다.
+
+![Mongo10](https://raw.githubusercontent.com/beefproj/beefproj.github.io/main/img/mongo_atlas10.webp?raw=true)
+
+복사 버튼을 누르고 위 docker-compose.yml 파일에 붙여넣고 비밀번호 <password> 부분을 편집합니다. myFirstDatabase 부분을 수정해도 되는데 안해도 상관없습니다.
 
 ## 슬랙 연동
 1. 슬랙 무료 서비스에 가입 후 좌측 상단의 제목을 클릭하여 Manage apps 메뉴를 선택합니다.
