@@ -87,7 +87,25 @@ DSN_MONGO 부분을 수정/저장 후 docker-compose.yml 로 rename 하고, 위�
 
 복사 버튼을 누르고 위 docker-compose.yml 파일에 붙여넣고 비밀번호 <password> 부분을 편집합니다. myFirstDatabase 부분을 수정해도 되는데 안해도 상관없습니다.
 
+## 이베스트증권 모의투자 설정
+
+1. 이베스트 증권사 홈페이지는 ActiveX를 몇개 설치하고 Internet Explorer 로 봐야만 모든 기능에 접근 가능합니다. 일단 가입을 했으면 모의투자 신청은 핸드폰 인터넷으로도 가능합니다.
+ 
+2. https://m.ebestsec.co.kr 을 방문하여 로그인한 후, 우측 상단 메뉴 버튼을 누르면 아래와 같이 나옵니다. 모의투자 메뉴를 선택합니다.
+
+![Ebestsec1](https://github.com/beefproj/beefproj.github.io/blob/main/img/ebestsec1.webp?raw=true)
+ 
+3. 다음 화면에서 모의투자 참가 신청/취소 메뉴를 선택합니다.
+
+![Ebestsec2](https://github.com/beefproj/beefproj.github.io/blob/main/img/ebestsec2.webp?raw=true)
+
+4. 모의투자 ID는 이베스트 증권 가입할때 사용한 ID와 같습니다. 비밀번호는 초기 투자원금을 설정하며 새로 만들어야 합니다. 이 ID/PW 를 API Proxy 설정에서 모의투자서버란에 입력합니다.
+
+![ApiProxy1](https://github.com/beefproj/beefproj.github.io/blob/main/img/apiproxy1.webp?raw=true)
+
+
 ## 슬랙 연동
+
 1. 슬랙 무료 서비스에 가입 후 좌측 상단의 제목을 클릭하여 Manage apps 메뉴를 선택합니다.
 
 ![Slack1](https://github.com/beefproj/beefproj.github.io/blob/main/img/slack_webhook1.png?raw=true)
