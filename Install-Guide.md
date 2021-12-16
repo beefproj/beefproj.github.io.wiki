@@ -1,5 +1,7 @@
 # 프로그램 설치 방법
 
+참고 동영상: [유튜브 - 소고기 프로젝트 채널](https://youtu.be/htLnj7X3ZLA)
+
 ## 도커 설치
 ```
 $ sudo apt install docker.io
@@ -172,3 +174,9 @@ App Name 에 띄워쓰기가 적용된 한글 이름은 잘 안된적이 있습�
 /register <프록시앱 로그인 아이디>
 ```
 5. 소고기 서버가 등록 완료 메세지를 보낼 것입니다.
+
+6. 소고기 서버와 API Proxy 통신에 문제가 있을 경우 텔레그램으로 메세지가 경고 3분 간격으로 전송됩니다. (오전 8시부터 오후 4시 사이에만 전송됨)
+집 밖에 있거나 하여 안드로이드 폰을 보고 조치를 취해줄 수 없는 경우에 해당 메세지를 더이상 보내지 않도록 해야 할 필요가 있는데요,
+**/suppress** 나 **/roger** 를 입력하면 됩니다.
+
+![Telegram5](https://github.com/beefproj/beefproj.github.io/blob/main/img/telegram_bot5.webp?raw=true)
